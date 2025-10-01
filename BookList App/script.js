@@ -68,6 +68,32 @@ class UI {
 }
 
 // Store Class: Handles Storage
+class Storage {
+    static getBooks() {
+        let books;
+        if(localStorage.getItem('books') === null) {
+            books = []
+        }else {
+            books = JSON.parse(localStorage.getItem('books'));
+        }
+
+        return books;
+    }
+    static addBooks(book) {
+        const books = Store.getBooks();
+        books.push(book);
+        localStorage.setItem('books', JSON.stringify(books));
+    }
+    static removeBook(isbn) {
+        const books = Store.getBooks();
+
+        books.forEach((book, index) => {
+            if(book.isbn === isbn) {
+                books.splice(index, )
+            }
+        })
+    }
+}
 
 // Event: Display a Book
 document.addEventListener('DOMContentLoaded', UI.displayBooks)
@@ -104,4 +130,7 @@ document.querySelector('#book-form').addEventListener('submit', (e) => {
 // Events: Remove a Book
 document.querySelector('#book-list').addEventListener('click', e => {
     UI.deleteBook(e.target);
-})
+
+    // Show success message
+    UI.showAlert('Book Removed', 'success');
+});
